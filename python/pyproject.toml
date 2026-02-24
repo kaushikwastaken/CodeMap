@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codemap"
+version = "0.1.0"
+description = "Codebase architecture analyzer and visualizer"
+requires-python = ">=3.10"
+dependencies = [
+    "click",
+    "networkx",
+    "rich",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+codemap = "codemap.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]

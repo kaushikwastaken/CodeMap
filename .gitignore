@@ -1,0 +1,23 @@
+# Build artifacts
+build/
+*.o
+*.so
+*.dylib
+*.a
+codemap-scan
+tests/test_scanner
+tests/test_graph
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+*.egg
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
