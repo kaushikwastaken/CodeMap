@@ -131,7 +131,23 @@ const LangDriver *lang_for_extension(const char *ext) {
 }
 
 extern const LangDriver lang_c_driver;
+extern const LangDriver lang_cpp_driver;
+extern const LangDriver lang_python_driver;
+extern const LangDriver lang_java_driver;
+extern const LangDriver lang_rust_driver;
+extern const LangDriver lang_js_driver;
+extern const LangDriver lang_ts_driver;
+extern const LangDriver lang_go_driver;
+extern const LangDriver lang_ruby_driver;
 
 void lang_register_defaults(void) {
     lang_register(&lang_c_driver);
+    lang_register(&lang_cpp_driver);
+    lang_register(&lang_python_driver);
+    lang_register(&lang_java_driver);
+    lang_register(&lang_rust_driver);
+    lang_register(&lang_js_driver);
+    lang_register(&lang_ts_driver);
+    lang_register(&lang_go_driver);
+    lang_register(&lang_ruby_driver);
 }

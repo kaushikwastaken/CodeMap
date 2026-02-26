@@ -128,6 +128,85 @@ static void c_walk_symbols(TSNode node, const char *src, SymbolList *out) {
         }
     }
 
+    /* Also extract function declarations (forward decls in headers) */
+    if (strcmp(type, "declaration") == 0) {
+        TSNode declarator = ts_node_child_by_field_name(node, "declarator", 10);
+        if (!ts_node_is_null(declarator) &&
+            strcmp(ts_node_type(declarator), "function_declarator") == 0) {
+            TSNode name_node = ts_node_child_by_field_name(declarator, "declarator", 10);
+            if (ts_node_is_null(name_node))
+                name_node = declarator;
+
+            while (!ts_node_is_null(name_node) &&
+                   strcmp(ts_node_type(name_node), "identifier") != 0) {
+                TSNode inner = ts_node_child_by_field_name(name_node, "declarator", 10);
+                if (ts_node_is_null(inner)) break;
+                name_node = inner;
+            }
+
+            if (!ts_node_is_null(name_node) &&
+                strcmp(ts_node_type(name_node), "identifier") == 0) {
+                uint32_t ns = ts_node_start_byte(name_node);
+                uint32_t ne = ts_node_end_byte(name_node);
+                size_t nlen = ne - ns;
+                char name_buf[256];
+                if (nlen >= sizeof(name_buf)) nlen = sizeof(name_buf) - 1;
+                memcpy(name_buf, src + ns, nlen);
+                name_buf[nlen] = '\0';
+
+                TSNode ret_type = ts_node_child_by_field_name(node, "type", 4);
+                uint32_t sig_start = ts_node_is_null(ret_type)
+                    ? ts_node_start_byte(declarator)
+                    : ts_node_start_byte(ret_type);
+                uint32_t sig_end = ts_node_end_byte(declarator);
+                size_t sig_len = sig_end - sig_start;
+                char sig_buf[1024];
+                if (sig_len >= sizeof(sig_buf)) sig_len = sizeof(sig_buf) - 1;
+                memcpy(sig_buf, src + sig_start, sig_len);
+                sig_buf[sig_len] = '\0';
+
+                int line = (int)ts_node_start_point(node).row + 1;
+                symbollist_push_def(out, name_buf, SYM_FUNCTION,
+                                    line, line, sig_buf);
+            }
+        }
+    }
+
+    /* Also extract struct/typedef definitions */
+    if (strcmp(type, "struct_specifier") == 0) {
+        TSNode name_node = ts_node_child_by_field_name(node, "name", 4);
+        if (!ts_node_is_null(name_node)) {
+            uint32_t ns = ts_node_start_byte(name_node);
+            uint32_t ne = ts_node_end_byte(name_node);
+            size_t nlen = ne - ns;
+            char name_buf[256];
+            if (nlen >= sizeof(name_buf)) nlen = sizeof(name_buf) - 1;
+            memcpy(name_buf, src + ns, nlen);
+            name_buf[nlen] = '\0';
+
+            int line = (int)ts_node_start_point(node).row + 1;
+            int end_line = (int)ts_node_end_point(node).row + 1;
+            symbollist_push_def(out, name_buf, SYM_STRUCT, line, end_line, NULL);
+        }
+    }
+
+    if (strcmp(type, "enum_specifier") == 0) {
+        TSNode name_node = ts_node_child_by_field_name(node, "name", 4);
+        if (!ts_node_is_null(name_node)) {
+            uint32_t ns = ts_node_start_byte(name_node);
+            uint32_t ne = ts_node_end_byte(name_node);
+            size_t nlen = ne - ns;
+            char name_buf[256];
+            if (nlen >= sizeof(name_buf)) nlen = sizeof(name_buf) - 1;
+            memcpy(name_buf, src + ns, nlen);
+            name_buf[nlen] = '\0';
+
+            int line = (int)ts_node_start_point(node).row + 1;
+            int end_line = (int)ts_node_end_point(node).row + 1;
+            symbollist_push_def(out, name_buf, SYM_ENUM, line, end_line, NULL);
+        }
+    }
+
     if (strcmp(type, "call_expression") == 0) {
         TSNode fn = ts_node_child_by_field_name(node, "function", 8);
         if (!ts_node_is_null(fn)) {

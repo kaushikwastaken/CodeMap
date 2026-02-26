@@ -10,7 +10,9 @@
         {"target": "parser.h", "kind": "local", "line": 7}
       ],
       "symbols": {
-        "definitions": [],
+        "definitions": [
+          {"name": "utils_clamp", "kind": "function", "line": 9, "end_line": 9, "signature": "int  utils_clamp(int val, int lo, int hi)"}
+        ],
         "references": []
       }
     },
@@ -36,7 +38,10 @@
         {"target": "utils.h", "kind": "local", "line": 5}
       ],
       "symbols": {
-        "definitions": [],
+        "definitions": [
+          {"name": "parser_destroy", "kind": "function", "line": 14, "end_line": 14, "signature": "void    parser_destroy(Parser *p)"},
+          {"name": "parser_run", "kind": "function", "line": 15, "end_line": 15, "signature": "Status  parser_run(Parser *p, Point *out)"}
+        ],
         "references": []
       }
     },
@@ -114,10 +119,10 @@
   ],
   "call_graph": [
     {"caller_file": "src/main.c", "caller": "main", "callee_file": "src/parser.c", "callee": "parser_create", "line": 11},
-    {"caller_file": "src/main.c", "caller": "main", "callee_file": "src/parser.c", "callee": "parser_run", "line": 15},
-    {"caller_file": "src/main.c", "caller": "main", "callee_file": "src/parser.c", "callee": "parser_destroy", "line": 22},
+    {"caller_file": "src/main.c", "caller": "main", "callee_file": "include/parser.h", "callee": "parser_run", "line": 15},
+    {"caller_file": "src/main.c", "caller": "main", "callee_file": "include/parser.h", "callee": "parser_destroy", "line": 22},
     {"caller_file": "src/parser.c", "caller": "parser_create", "callee_file": "src/utils.c", "callee": "utils_strdup", "line": 9},
-    {"caller_file": "src/parser.c", "caller": "parser_run", "callee_file": "src/utils.c", "callee": "utils_clamp", "line": 24},
-    {"caller_file": "src/parser.c", "caller": "parser_run", "callee_file": "src/utils.c", "callee": "utils_clamp", "line": 25}
+    {"caller_file": "src/parser.c", "caller": "parser_run", "callee_file": "include/utils.h", "callee": "utils_clamp", "line": 24},
+    {"caller_file": "src/parser.c", "caller": "parser_run", "callee_file": "include/utils.h", "callee": "utils_clamp", "line": 25}
   ]
 }

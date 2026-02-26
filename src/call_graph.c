@@ -41,7 +41,8 @@ static int callgraph_push(CallGraph *cg, int caller_fi, int caller_di,
  */
 static int find_owning_function(const FileNode *f, int line) {
     for (size_t i = 0; i < f->symbols.def_count; i++) {
-        if (f->symbols.defs[i].kind != SYM_FUNCTION) continue;
+        SymKind k = f->symbols.defs[i].kind;
+        if (k != SYM_FUNCTION && k != SYM_METHOD) continue;
         if (line >= f->symbols.defs[i].line &&
             line <= f->symbols.defs[i].end_line)
             return (int)i;
@@ -59,7 +60,8 @@ static int find_definition(const DepGraph *g, const char *name,
     for (size_t fi = 0; fi < g->file_count; fi++) {
         const FileNode *f = &g->files[fi];
         for (size_t di = 0; di < f->symbols.def_count; di++) {
-            if (f->symbols.defs[di].kind == SYM_FUNCTION &&
+            SymKind k = f->symbols.defs[di].kind;
+            if ((k == SYM_FUNCTION || k == SYM_METHOD) &&
                 strcmp(f->symbols.defs[di].name, name) == 0) {
                 *out_file = (int)fi;
                 *out_def  = (int)di;

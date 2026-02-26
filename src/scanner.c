@@ -22,17 +22,28 @@ static const char *file_extension(const char *path) {
     return dot;
 }
 
-/* skip common directories that should never be scanned */
 static int should_skip_dir(const char *name) {
     return (strcmp(name, ".") == 0 ||
             strcmp(name, "..") == 0 ||
             strcmp(name, ".git") == 0 ||
             strcmp(name, "node_modules") == 0 ||
             strcmp(name, "__pycache__") == 0 ||
-            strcmp(name, "build") == 0 ||
             strcmp(name, ".build") == 0 ||
-            strcmp(name, "vendor") == 0 ||
-            strcmp(name, "target") == 0);
+            strcmp(name, ".venv") == 0 ||
+            strcmp(name, "venv") == 0 ||
+            strcmp(name, ".mypy_cache") == 0 ||
+            strcmp(name, ".pytest_cache") == 0 ||
+            strcmp(name, ".tox") == 0 ||
+            strcmp(name, "dist") == 0 ||
+            strcmp(name, ".next") == 0 ||
+            strcmp(name, ".nuxt") == 0 ||
+            strcmp(name, ".cache") == 0 ||
+            strcmp(name, "coverage") == 0 ||
+            strcmp(name, ".idea") == 0 ||
+            strcmp(name, ".vscode") == 0 ||
+            strcmp(name, ".gradle") == 0 ||
+            strcmp(name, ".eggs") == 0 ||
+            strcmp(name, ".codemap") == 0);
 }
 
 static int scan_dir(const char *root_abs, const char *rel_prefix,
@@ -98,6 +109,14 @@ static int scan_dir(const char *root_abs, const char *rel_prefix,
         size_t nread = fread(src, 1, (size_t)fsize, fp);
         fclose(fp);
         src[nread] = '\0';
+
+        /* skip likely binary files (null bytes in first 8KB) */
+        size_t check_len = nread < 8192 ? nread : 8192;
+        int is_binary = 0;
+        for (size_t b = 0; b < check_len; b++) {
+            if (src[b] == '\0') { is_binary = 1; break; }
+        }
+        if (is_binary) { free(src); continue; }
 
         int lines = count_lines(src, nread);
 

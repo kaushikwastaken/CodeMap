@@ -35,7 +35,13 @@ typedef enum {
     SYM_ENUM,
     SYM_TYPEDEF,
     SYM_MACRO,
-    SYM_VARIABLE
+    SYM_VARIABLE,
+    SYM_CLASS,
+    SYM_INTERFACE,
+    SYM_TRAIT,
+    SYM_METHOD,
+    SYM_MODULE,
+    SYM_NAMESPACE
 } SymKind;
 
 typedef enum {

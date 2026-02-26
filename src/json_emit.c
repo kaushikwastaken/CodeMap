@@ -22,12 +22,18 @@ static const char *depkind_str(DepKind k) {
 
 static const char *symkind_str(SymKind k) {
     switch (k) {
-    case SYM_FUNCTION: return "function";
-    case SYM_STRUCT:   return "struct";
-    case SYM_ENUM:     return "enum";
-    case SYM_TYPEDEF:  return "typedef";
-    case SYM_MACRO:    return "macro";
-    case SYM_VARIABLE: return "variable";
+    case SYM_FUNCTION:  return "function";
+    case SYM_STRUCT:    return "struct";
+    case SYM_ENUM:      return "enum";
+    case SYM_TYPEDEF:   return "typedef";
+    case SYM_MACRO:     return "macro";
+    case SYM_VARIABLE:  return "variable";
+    case SYM_CLASS:     return "class";
+    case SYM_INTERFACE: return "interface";
+    case SYM_TRAIT:     return "trait";
+    case SYM_METHOD:    return "method";
+    case SYM_MODULE:    return "module";
+    case SYM_NAMESPACE: return "namespace";
     }
     return "unknown";
 }

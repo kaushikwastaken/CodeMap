@@ -7,6 +7,10 @@ build/
 codemap-scan
 tests/test_scanner
 tests/test_graph
+tests/test_multilang
+
+# CodeMap cache
+.codemap/
 
 # Python
 __pycache__/
